@@ -2,7 +2,8 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import { motion } from "framer-motion";
-
+import { FaCode } from "react-icons/fa";
+import { BiCodeAlt } from "react-icons/bi";
 export default function Navbar() {
   return (
     <motion.header
@@ -14,8 +15,11 @@ export default function Navbar() {
                  dark:shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
     >
       <div className="container flex items-center justify-between py-3">
-        <Link href="/" className="font-semibold text-lg">
-          Bilqees<span className="text-primary-600">.</span>
+      <Link href="/" 
+        className="flex items-center gap-2 font-semibold text-lg 
+        text-white hover:text-primary-400 transition-colors">
+        <FaCode className="text-primary-500 text-2xl" />
+         Bilqees<span className="text-primary-600">.</span>
         </Link>
 
         <nav className="flex items-center gap-6">

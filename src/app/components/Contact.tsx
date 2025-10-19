@@ -71,7 +71,7 @@ export default function Contact() {
       <Toaster position="top-right" />
 
       {/* Left Section */}
-     <div className="flex flex-col items-center text-center md:items-start md:text-left">
+     <div className="flex flex-col items-center text-center md:items-start md:text-left" data-aos="zoom-in-up">
       <h3 className="text-2xl font-semibold">Let's Work Together</h3>
 
         {/* Gradient underline */}
@@ -139,7 +139,7 @@ export default function Contact() {
         className="p-6 rounded-xl shadow-lg 
                    bg-white/80 dark:bg-[#1a1a1a]/80 
                    border border-gray-200 dark:border-gray-700 
-                   backdrop-blur-sm transition-transform hover:scale-[1.01]"
+                   backdrop-blur-sm transition-transform hover:scale-[1.01]" data-aos="zoom-in-up"
       >
         <div className="grid grid-cols-2 gap-3">
           <input

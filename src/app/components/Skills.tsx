@@ -31,12 +31,13 @@ const skills = [
 
 export default function Skills() {
   return (
-    <div className="text-center default-paddings">
+    <div  id="skills" className= "text-center default-paddings" >
       {/* 🌟 Heading */}
       <h3 className="text-3xl font-bold tracking-tight">
         Skills & Expertise
       </h3>
-        <div className="w-24 h-1 mx-auto mt-3 rounded-full bg-gradient-to-r from-indigo-500 via-pink-500 to-purple-500"></div>
+        <div className="w-24 h-1 mx-auto mt-3 rounded-full
+         bg-gradient-to-r from-indigo-500 via-pink-500 to-purple-500"  ></div>
       {/* 📝 Description */}
       <p className="text-base mt-2">
         Technologies and tools I use to bring ideas to life

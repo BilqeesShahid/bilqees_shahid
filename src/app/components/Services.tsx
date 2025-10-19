@@ -44,7 +44,8 @@ export default function Services() {
       <h3 className="text-3xl font-bold tracking-tight">
         Services
       </h3>
-      <div className="w-24 h-1 mx-auto mt-3 rounded-full bg-gradient-to-r from-indigo-500 via-pink-500 to-purple-500"></div>
+      <div className="w-24 h-1 mx-auto mt-3 rounded-full 
+      bg-gradient-to-r from-indigo-500 via-pink-500 to-purple-500"></div>
 
       {/* 📝 Description */}
       <p className="text-base mt-4">
@@ -52,7 +53,7 @@ export default function Services() {
       </p>
 
       {/* 💼 Service Cards */}
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 px-4" data-aos="zoom-in-up">
         {services.map((s, idx) => (
           <motion.div
             key={s.title}

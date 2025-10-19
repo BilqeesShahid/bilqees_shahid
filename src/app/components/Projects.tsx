@@ -68,7 +68,7 @@ export default function Projects() {
       </div>
 
       {/* Projects Grid */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8 px-4" data-aos="zoom-in-up" >
         {demoProjects.map((p, idx) => (
           <motion.div
             key={p.id}

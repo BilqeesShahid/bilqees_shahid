@@ -4,20 +4,20 @@ import { motion } from "framer-motion";
 import {
   SiHtml5,
   SiCss3,
-  SiJavascript,
   SiReact,
   SiNextdotjs,
   SiTypescript,
   SiPython,
   SiFirebase,
   SiOpenai,
+  SiTailwindcss,
 } from "react-icons/si";
 import { GiArtificialIntelligence } from "react-icons/gi";
 
 const skills = [
   { name: "HTML5", icon: <SiHtml5 className="text-orange-500 text-4xl" /> },
   { name: "CSS3", icon: <SiCss3 className="text-blue-500 text-4xl" /> },
-  { name: "JavaScript", icon: <SiJavascript className="text-yellow-400 text-4xl" /> },
+  { name: "Tailwind CSS", icon: <SiTailwindcss className="text-sky-400 text-4xl" /> },
   { name: "TypeScript", icon: <SiTypescript className="text-blue-600 text-4xl" /> },
   { name: "React", icon: <SiReact className="text-cyan-400 text-4xl" /> },
   { name: "Next.js", icon: <SiNextdotjs className="text-gray-900 dark:text-white text-4xl" /> },
@@ -45,33 +45,37 @@ export default function Skills() {
 
       {/* 💡 Skill Cards */}
       <motion.div
-        className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6"
-        initial="hidden"
-        animate="visible"
-        variants={{
-          hidden: {},
-          visible: { transition: { staggerChildren: 0.08 } },
-        }}
-      >
-        {skills.map((skill) => (
-          <motion.div
-            key={skill.name}
-            className="p-6 rounded-xl shadow-lg bg-white/80 dark:bg-[#1a1a1a]/80 
-                       border border-gray-200 dark:border-gray-700 
-                       flex flex-col items-center justify-center transition-transform 
-                       hover:scale-105 hover:shadow-2xl"
-            variants={{
-              hidden: { y: 10, opacity: 0 },
-              visible: { y: 0, opacity: 1 },
-            }}
-          >
-            {skill.icon}
-            <div className="mt-3 text-sm font-semibold text-gray-900 dark:text-white">
-              {skill.name}
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
+  className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6"
+  initial="hidden"
+  animate="visible"
+  variants={{
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.08 } },
+  }}
+>
+  {skills.map((skill) => (
+    <motion.div
+      key={skill.name}
+      variants={{
+        hidden: { y: 10, opacity: 0 },
+        visible: { y: 0, opacity: 1 },
+      }}
+      className="p-6 rounded-xl shadow-lg bg-white/80 dark:bg-[#1a1a1a]/80 
+                 border-2 border-transparent bg-clip-padding
+                 relative flex flex-col items-center justify-center 
+                 transition-transform hover:scale-105 hover:shadow-2xl
+                 before:absolute before:inset-0 before:-z-10 before:rounded-xl
+                 before:bg-gradient-to-r before:from-indigo-500 before:via-pink-500 before:to-purple-500
+                 before:content-['']"
+    >
+      {skill.icon}
+      <div className="mt-3 text-sm font-semibold text-gray-900 dark:text-white">
+        {skill.name}
+      </div>
+    </motion.div>
+  ))}
+</motion.div>
+
     </div>
   );
 }

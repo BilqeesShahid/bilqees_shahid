@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import ParticlesHero from "./ParticlesHero";
+import ChatBot from "./ChatBot";
 
 export default function Hero() {
   const words = ["Bilqees Shahid", "Electronic Engineer", "Web Developer", "UI/UX Designer"];
@@ -93,6 +94,7 @@ export default function Hero() {
             Download CV
           </a>
         </div>
+         <ChatBot/>
       </div>
     </section>
   );

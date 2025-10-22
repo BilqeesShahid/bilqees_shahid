@@ -134,89 +134,87 @@ export default function Contact() {
       </div>
 
       {/* Right Section - Contact Form */}
-      <form
-        onSubmit={handleSubmit}
-        className="p-6 rounded-xl shadow-lg 
-                   bg-white/80 dark:bg-[#1a1a1a]/80 
-                   border border-gray-200 dark:border-gray-700 
-                   backdrop-blur-sm transition-transform hover:scale-[1.01]" data-aos="zoom-in-up"
+     {/* Right Section - Contact Form */}
+<div className="rounded-xl p-[2px] bg-gradient-to-r from-indigo-500 via-pink-500 to-purple-500
+                hover:scale-[1.01] transition-transform" data-aos="zoom-in-up">
+  <form
+    onSubmit={handleSubmit}
+    className="p-6 rounded-xl shadow-lg 
+               bg-white/80 dark:bg-[#1a1a1a]/80 
+               border border-transparent backdrop-blur-sm transition-transform"
+  >
+    <div className="grid grid-cols-2 gap-3">
+      <input
+        value={form.firstName}
+        onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+        required
+        placeholder="First Name"
+        className="p-2 rounded-lg border w-full 
+                   bg-gray-100 text-black 
+                   border-gray-300 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none"
+      />
+      <input
+        value={form.lastName}
+        onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+        placeholder="Last Name"
+        className="p-2 rounded-lg border w-full 
+                   bg-gray-100 text-black 
+                   border-gray-300 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none"
+      />
+    </div>
+
+    <div className="mt-3">
+      <input
+        type="email"
+        value={form.email}
+        onChange={(e) => setForm({ ...form, email: e.target.value })}
+        required
+        placeholder="Email"
+        className="w-full p-2 rounded-lg border 
+                   bg-gray-100 text-black 
+                   border-gray-300 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none"
+      />
+    </div>
+
+    <div className="mt-3">
+      <select
+        value={form.projectType}
+        onChange={(e) => setForm({ ...form, projectType: e.target.value })}
+        className="w-full p-2 rounded-lg border 
+                   bg-gray-100 text-black 
+                   border-gray-300 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none"
       >
-        <div className="grid grid-cols-2 gap-3">
-          <input
-            value={form.firstName}
-            onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-            required
-            placeholder="First Name"
-            className="p-2 rounded-lg border w-full 
-                       bg-transparent text-gray-800 dark:text-gray-100 
-                       border-gray-300 dark:border-gray-700 
-                       focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none"
-          />
-          <input
-            value={form.lastName}
-            onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-            placeholder="Last Name"
-            className="p-2 rounded-lg border w-full 
-                       bg-transparent text-gray-800 dark:text-gray-100 
-                       border-gray-300 dark:border-gray-700 
-                       focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none"
-          />
-        </div>
+        <option>Web Development</option>
+        <option>AI APP</option>
+        <option>API Integration & Testing</option>
+        <option>UI/UX Design</option>
+        <option>Other</option>
+      </select>
+    </div>
 
-        <div className="mt-3">
-          <input
-            type="email"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            required
-            placeholder="Email"
-            className="w-full p-2 rounded-lg border 
-                       bg-transparent text-gray-800 dark:text-gray-100 
-                       border-gray-300 dark:border-gray-700 
-                       focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none"
-          />
-        </div>
+    <div className="mt-3">
+      <textarea
+        value={form.message}
+        onChange={(e) => setForm({ ...form, message: e.target.value })}
+        placeholder="Message"
+        className="w-full p-2 rounded-lg border h-28 
+                   bg-gray-100 text-black 
+                   border-gray-300 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none"
+      />
+    </div>
 
-        <div className="mt-3">
-          <select
-            value={form.projectType}
-            onChange={(e) => setForm({ ...form, projectType: e.target.value })}
-            className="w-full p-2 rounded-lg border 
-                       bg-transparent text-gray-800 dark:text-gray-100 
-                       border-gray-300 dark:border-gray-700 
-                       focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none"
-          >
-            <option>Web Development</option>
-            <option>AI APP</option>
-            <option>API Integration & Testing</option>
-            <option>UI/UX Design</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div className="mt-3">
-          <textarea
-            value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
-            placeholder="Message"
-            className="w-full p-2 rounded-lg border h-28 
-                       bg-transparent text-gray-800 dark:text-gray-100 
-                       border-gray-300 dark:border-gray-700 
-                       focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none"
-          />
-        </div>
-
-        <div className="mt-4">
-          <button
-            type="submit"
-            className="w-full py-2 font-semibold rounded-lg 
-                       text-white bg-gradient-to-r from-indigo-500 via-pink-500 to-purple-500 
-                       hover:opacity-90 transition"
-          >
-            Send Message
-          </button>
-        </div>
-      </form>
+    <div className="mt-4">
+      <button
+        type="submit"
+        className="w-full py-2 font-semibold rounded-lg 
+                   text-white bg-gradient-to-r from-indigo-500 via-pink-500 to-purple-500 
+                   hover:opacity-90 transition"
+      >
+        Send Message
+      </button>
+    </div>
+  </form> 
+</div>
     </div>
   );
 }

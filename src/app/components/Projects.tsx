@@ -80,10 +80,13 @@ export default function Projects() {
               hidden: { y: 10, opacity: 0 },
               visible: { y: 0, opacity: 1 },
             }}
-            className="p-5 rounded-xl shadow-lg bg-white/80 dark:bg-[#1a1a1a]/80 
-                       border border-gray-200 dark:border-gray-700 
-                       flex flex-col transition-transform 
-                       hover:scale-105 hover:shadow-2xl overflow-hidden"
+             className="p-6 rounded-xl shadow-lg bg-white/80 dark:bg-[#1a1a1a]/80 
+                 border-2 border-transparent bg-clip-padding
+                 relative flex flex-col items-center justify-center 
+                 transition-transform hover:scale-105 hover:shadow-2xl
+                 before:absolute before:inset-0 before:-z-10 before:rounded-xl
+                 before:bg-gradient-to-r before:from-indigo-500 before:via-pink-500 before:to-purple-500
+                 before:content-['']"
           >
             <img
               src={p.img}

@@ -1,4 +1,3 @@
-// components/ParticlesHero.tsx
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -11,11 +10,9 @@ import {
 } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 
-// Need to install @tsparticles/react , @tsparticles/engine and @tsparticles/slim packages
-// npm install @tsparticles/react @tsparticles/engine @tsparticles/slim
-
 export default function ParticlesHero() {
   const [init, setInit] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -23,20 +20,34 @@ export default function ParticlesHero() {
     }).then(() => {
       setInit(true);
     });
+
+    // Detect theme mode dynamically
+    const observer = new MutationObserver(() => {
+      setIsDarkMode(document.documentElement.classList.contains("dark"));
+    });
+
+    observer.observe(document.documentElement, { attributes: true });
+    setIsDarkMode(document.documentElement.classList.contains("dark"));
+
+    return () => observer.disconnect();
   }, []);
 
   const particlesLoaded = async (container?: Container): Promise<void> => {
     console.log(container);
   };
 
-  const options: ISourceOptions = useMemo(
-    () => ({
+  const options: ISourceOptions = useMemo(() => {
+    // 🎨 Define gradient colors
+    const darkColors = ["#ffffff", "#00ffff", "#ff00ff"];
+    const lightColors = ["#ff6b6b", "#5f27cd", "#10ac84"];
+
+    const gradientColors = isDarkMode ? darkColors : lightColors;
+
+    return {
       background: {
-        color: { value: "transparent" }, // Transparent for overlay use
+        color: { value: "transparent" },
       },
-      fullScreen: {
-        enable: false,
-      },
+      fullScreen: { enable: false },
       fpsLimit: 60,
       interactivity: {
         events: {
@@ -49,9 +60,11 @@ export default function ParticlesHero() {
         },
       },
       particles: {
-        color: { value: "#ffffff" },
+        color: {
+          value: gradientColors,
+        },
         links: {
-          color: "#ffffff",
+          color: gradientColors[1],
           distance: 150,
           enable: true,
           opacity: 0.4,
@@ -67,14 +80,13 @@ export default function ParticlesHero() {
           density: { enable: true, area: 800 },
           value: 60,
         },
-        opacity: { value: 0.5 },
+        opacity: { value: 0.6 },
         shape: { type: "circle" },
         size: { value: { min: 1, max: 4 } },
       },
       detectRetina: true,
-    }),
-    []
-  );
+    };
+  }, [isDarkMode]);
 
   if (!init) return null;
 
@@ -83,7 +95,7 @@ export default function ParticlesHero() {
       id="tsparticles"
       particlesLoaded={particlesLoaded}
       options={options}
-      className="absolute inset-0 "
+      className="absolute inset-0"
     />
   );
 }

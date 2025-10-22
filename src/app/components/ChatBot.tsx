@@ -10,7 +10,6 @@ export default function ChatBot() {
   const [open, setOpen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  // Auto-scroll to bottom when new message arrives
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -65,7 +64,7 @@ export default function ChatBot() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.3 }}
-            className="fixed bottom-24 right-6 w-80 sm:w-96 
+            className="fixed bottom-24 right-6 w-[90vw] sm:w-80 md:w-96
             bg-white/80 dark:bg-[#1a1a1a]/80 
             border border-gray-200 dark:border-gray-700
             rounded-2xl shadow-2xl overflow-hidden flex flex-col z-50 
@@ -80,7 +79,7 @@ export default function ChatBot() {
                   alt="Bot"
                   className="w-8 h-8 rounded-full border border-white"
                 />
-                <span className="font-semibold">Bilqees AI Assistant</span>
+                <span className="font-semibold text-sm sm:text-base">Bilqees AI Assistant</span>
               </div>
               <button onClick={() => setOpen(false)}>
                 <FaTimes className="text-white text-lg hover:text-gray-200" />
@@ -93,7 +92,7 @@ export default function ChatBot() {
               bg-gray-50 dark:bg-[#121212] transition-colors duration-300 
               scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-600 scrollbar-track-transparent"
               style={{
-                maxHeight: "400px",
+                maxHeight: "60vh",
                 scrollbarWidth: "thin",
                 scrollbarColor: "#9ca3af transparent",
               }}
